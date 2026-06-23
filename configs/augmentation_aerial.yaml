@@ -1,0 +1,53 @@
+# ============================================================
+# Aerial-Specific Augmentation Config
+# For tiny football at 80-120m drone altitude
+# ============================================================
+
+zoom_out:
+  enabled: true
+  min_scale: 0.45       # Aggressive zoom-out: simulates very high altitude
+  max_scale: 0.85
+
+gaussian_blur:
+  enabled: true
+  min_kernel: 1
+  max_kernel: 7         # Up to 7x7 blur for motion/compression
+
+drone_jitter:
+  enabled: true
+  max_translate: 0.03   # 3% frame shift
+  max_rotate_deg: 6.0
+  max_scale_delta: 0.06
+
+brightness_contrast:
+  enabled: true
+  alpha_range: [0.65, 1.40]
+  beta_range: [-35, 35]
+
+aerial_haze:
+  enabled: true
+  max_intensity: 0.28
+
+horizontal_flip:
+  enabled: true
+  probability: 0.5
+
+jpeg_compression:
+  enabled: true
+  min_quality: 60       # Simulate compressed drone stream
+  max_quality: 95
+
+noise:
+  enabled: true
+  max_sigma: 12         # Gaussian noise
+
+# Augmentation application probabilities per image
+apply_probabilities:
+  zoom_out: 0.90        # Almost always zoom out
+  blur: 0.40
+  jitter: 0.50
+  brightness: 0.60
+  haze: 0.25
+  flip: 0.50
+  noise: 0.30
+  jpeg: 0.20

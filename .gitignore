@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.pt
+!models/weights/**/.gitkeep
+dataset/**/images/*
+!dataset/**/images/.gitkeep
+videos/output/*.mp4
+videos/input/*.mp4
+logs/*.log
+logs/*.json
+logs/*.html
+runs/
+.DS_Store
+*.cache
